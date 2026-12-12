@@ -670,6 +670,10 @@ Escape on the canvas dropping the selection the next step needed, the questionna
 in an account's life (its answers cannot be taken back), a recovery link the site does not send again within fifteen
 minutes of a change of the profile, and a project deleted that stays in the site's answers for a week.
 
+## Sponsor
+
+Webship-js, its step packs, Webship Workspace and its plugins are free and open source. If they help your team, please [sponsor Webship](https://webship.co/sponsor). Sponsorship keeps them working with every new release of the platforms they test.
+
 ## License
 
 MIT, see [LICENSE](LICENSE).
