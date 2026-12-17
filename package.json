@@ -1,6 +1,6 @@
 {
   "name": "@webship-js/penpot-steps",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Cucumber step definitions for Penpot, the open-source design and prototyping platform, with webship-js: the session, the dashboard and its projects and files, teams and their members, the design workspace, comments, the view mode and its shared links, exports, libraries, and the mail.",
   "main": "tests/step-definitions/penpot-session.steps.js",
   "files": [
