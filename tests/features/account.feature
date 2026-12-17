@@ -5,7 +5,7 @@ Feature: The account
   So that the platform works the way I do
 
   Background:
-    Given I am a logged in user with the "editor" user
+    Given I am a logged in user with the "designer" user
     And I open the team "Design team"
 
   Scenario: The submenus of the profile menu

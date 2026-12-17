@@ -25,7 +25,7 @@ Feature: Exports
 
   Scenario: A page with no board offers no PDF export
     Given there is a new file "Webship test file" in the project "Webship test project"
-    And I am a logged in user with the "editor" user
+    And I am a logged in user with the "designer" user
     When I open the file "Webship test file"
     Then the main menu "File" should not offer "Export boards as PDF"
 

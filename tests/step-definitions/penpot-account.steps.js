@@ -13,7 +13,7 @@ async function profileMenu(world) {
   const page = world.page;
   if (await page.getByRole('menu').filter({ visible: true }).getByRole('menuitem', { name: /^Logout$/ }).count()) return;
   const button = await h.profileButton(world, page);
-  if (!(await button.count())) throw friendly({ message: `Nobody is logged in: ${await h.pageSummary(page)}.`, hint: 'Log in first: Given I am a logged in user with the "editor" user.' });
+  if (!(await button.count())) throw friendly({ message: `Nobody is logged in: ${await h.pageSummary(page)}.`, hint: 'Log in first: Given I am a logged in user with the "designer" user.' });
   await button.click();
   await page.getByRole('menu').filter({ visible: true }).first().waitFor({ state: 'visible', timeout: h.budget(world) });
 }

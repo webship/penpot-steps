@@ -6,7 +6,7 @@ Feature: The registration form
 
   @js-off
   Scenario: An address that has an account already is refused
-    When I try to register with the name "Webship test", the email "editor@example.com" and the password "Webship-test-1"
+    When I try to register with the name "Webship test", the email "designer@example.com" and the password "Webship-test-1"
     Then the registration should be refused with "Email already used"
 
   Scenario: A malformed address is refused

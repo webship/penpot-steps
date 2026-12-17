@@ -6,7 +6,7 @@ Feature: Design tokens
 
   Background:
     Given there is a new file "Webship test file" in the project "Webship test project"
-    And I am a logged in user with the "editor" user
+    And I am a logged in user with the "designer" user
     And I open the file "Webship test file"
 
   Scenario: A token with a value the form refuses is not saved

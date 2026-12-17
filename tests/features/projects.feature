@@ -7,7 +7,7 @@ Feature: Projects
   Background:
     Given there is no project "Webship test project"
     And there is no project "Webship test renamed project"
-    And I am a logged in user with the "editor" user
+    And I am a logged in user with the "designer" user
     And I open the team "Design team"
 
   Scenario: A project is made, renamed, pinned and deleted

@@ -51,7 +51,7 @@ Feature: Assertions of the workspace and the view mode that must fail
 
   Scenario: Drawing tools for a viewer
     Fails with: The workspace does not show the drawing tools.
-    Given I am a logged in user with the "viewer" user
+    Given I am a logged in user with the "developer" user
     When I open the file "Homepage"
     Then the workspace should show the drawing tools
 

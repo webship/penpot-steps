@@ -4,6 +4,10 @@
 
 [![Test](https://github.com/webship/penpot-steps/actions/workflows/test.yml/badge.svg)](https://github.com/webship/penpot-steps/actions/workflows/test.yml)
 
+<!-- links:start -->
+**Links:** [npm](https://www.npmjs.com/package/@webship-js/penpot-steps) · [GitHub](https://github.com/webship/penpot-steps) · [Issues](https://github.com/webship/penpot-steps/issues) · [Releases](https://github.com/webship/penpot-steps/releases) · [Docs](https://webship.co/docs/webship-js/2.0.x/penpot-step-definitions) · [Webship-js](https://webship.co/docs/webship-js/2.0.x)
+<!-- links:end -->
+
 Cucumber step definitions for Penpot, the open-source design and prototyping platform, with
 [webship-js](https://webship.co/docs/webship-js/2.0.x), a BDD browser automation harness built on Playwright and
 Cucumber-js.
@@ -68,7 +72,7 @@ SITE_DIR="$PWD/penpot-site" penpot-steps/.github/scripts/build-ddev-site.sh
 
 The site answers at `https://penpotsteps.ddev.site`, its mail catcher at `https://penpotsteps.ddev.site:8026`. The
 accounts are `owner@example.com` (the owner of the team "Design team"), `admin@example.com` (an admin of it),
-`editor@example.com` (an editor) and `viewer@example.com` (a viewer), each logging in with its address and the password
+`designer@example.com` (an editor) and `developer@example.com` (a viewer), each logging in with its address and the password
 `dD.123123ddd`.
 
 In the [Webship Workspace](https://github.com/webship/workspace), its Penpot plugin builds the same site instead, in a
@@ -159,8 +163,8 @@ module.exports = {
       users: {
         owner: { email: 'owner@example.com', password: 'dD.123123ddd', name: 'Owner Test' },
         admin: { email: 'admin@example.com', password: 'dD.123123ddd', name: 'Admin Test' },
-        editor: { email: 'editor@example.com', password: 'dD.123123ddd', name: 'Editor Test' },
-        viewer: { email: 'viewer@example.com', password: 'dD.123123ddd', name: 'Viewer Test' },
+        designer: { email: 'designer@example.com', password: 'dD.123123ddd', name: 'Designer Test' },
+        developer: { email: 'developer@example.com', password: 'dD.123123ddd', name: 'Developer Test' },
       },
     },
   },
@@ -176,13 +180,13 @@ and the mail catcher follows it.
 Feature: First run
   Scenario: The editor logs in and finds the team's projects
     Given I am not logged in
-    When I log in as "editor" with the login form
-    Then I should be logged in as "editor"
+    When I log in as "designer" with the login form
+    Then I should be logged in as "designer"
     When I open the team "Design team"
     Then the page heading should be "Projects"
 
   Scenario: A viewer reads a file without the tools to change it
-    Given I am a logged in user with the "viewer" user
+    Given I am a logged in user with the "developer" user
     When I open the file "Homepage"
     Then the workspace should not show the drawing tools
     And the layers should list "Hero"
@@ -273,8 +277,12 @@ in the same scenario.
 ## Install
 
 ```bash
-npm install --save-dev @webship-js/penpot-steps
+npm install --save-dev webship-js @webship-js/penpot-steps
 ```
+
+Then add its steps to `cucumber.js`, after those of webship-js, as in [From nothing to a green run](#from-nothing-to-a-green-run).
+
+In the [Webship Workspace](https://webship.co/docs/webship-workspace/1.0.x) (container-based, DDEV by default), the [`@webship.co/workspace-penpot`](https://webship.co/docs/webship-workspace/1.0.x/plugins/penpot) plugin builds a site and wires this pack into its tests: see [its Install section](https://github.com/webship/workspace-penpot#install).
 
 ## The test site
 
@@ -339,6 +347,19 @@ of the members and the onboarding of the accounts back.
   `The design value "Width" is "300", not "301".`, `The menu does not offer "Delete". It offers "Rename", "Duplicate".`,
   with a hint on where to look.
 
+## Users and roles
+
+The accounts this suite signs in as, each with a real role of Penpot (the build makes them with its own tools).
+
+| User | Role in Penpot | What they can do |
+| --- | --- | --- |
+| `owner` | team Owner | Everything of the team: roles, ownership, deletion |
+| `admin` | team Admin | Invites members, team settings, changes roles (not owners) |
+| `designer` | team Editor | Creates, edits and manages files and libraries |
+| `developer` | team Viewer | Views, comments and inspects files (code), changes nothing |
+
+Roles as Penpot documents them: https://help.penpot.app/user-guide/teams/
+
 ## Accounts
 
 The suite never creates or deletes an account. Accounts are configuration: list the ones the site has in
@@ -356,14 +377,14 @@ plugin makes the same four.
 {
   "owner": { "email": "owner@example.com", "password": "dD.123123ddd", "name": "Owner Test" },
   "admin": { "email": "admin@example.com", "password": "dD.123123ddd", "name": "Admin Test" },
-  "editor": { "email": "editor@example.com", "password": "dD.123123ddd", "name": "Editor Test" },
-  "viewer": { "email": "viewer@example.com", "password": "dD.123123ddd", "name": "Viewer Test" }
+  "designer": { "email": "designer@example.com", "password": "dD.123123ddd", "name": "Designer Test" },
+  "developer": { "email": "developer@example.com", "password": "dD.123123ddd", "name": "Developer Test" }
 }
 ```
 
 `owner` owns the team "Design team": everything of the team, its members and its settings. `admin` is an admin of it:
-the projects and the files, the members and their invitations. `editor` is an editor: the projects and the files, not
-the members. `viewer` is a viewer: reads the files, comments on them and inspects them; changes nothing. They are
+the projects and the files, the members and their invitations. `designer` is an editor: the projects and the files, not
+the members. `developer` is a viewer: reads the files, comments on them and inspects them; changes nothing. They are
 accounts of a throwaway test site, with a placeholder password, not accounts of any real one.
 
 ## Steps
@@ -371,20 +392,20 @@ accounts of a throwaway test site, with a placeholder password, not accounts of 
 ### `penpot-session.steps.js` (21)
 
 - `Given I am a logged in user with the "owner" user`
-- `When I log in as "editor" with the login form`
-- `When I log in with the email "editor@example.com" and the password "Wrong-password-1"`
+- `When I log in as "designer" with the login form`
+- `When I log in with the email "designer@example.com" and the password "Wrong-password-1"`
 - `Then the login should be refused with "Email or password is incorrect."`
 - `Given I am not logged in`
 - `When I log out`
-- `Then I should be logged in as "editor"`
+- `Then I should be logged in as "designer"`
 - `Then I should be logged in`
 - `Then I should be on the login page`
 - `Then I should be on the registration page`
-- `When I ask for a password reset link for "editor"`
-- `When I set the password of "editor" on the reset page`
+- `When I ask for a password reset link for "designer"`
+- `When I set the password of "designer" on the reset page`
 - `When I try to register with the name "Webship test", the email "owner@example.com" and the password "dD.123123ddd"`
 - `Then the registration should be refused with "Email already used"`
-- `Given "viewer" has not done the onboarding yet`
+- `Given "developer" has not done the onboarding yet`
 - `Then the onboarding should ask "Help us get to know you"`
 - `When I choose "Personal" in the onboarding`
 - `When I answer "Webship test" in the box "Other (specify)" of the onboarding`
@@ -431,11 +452,11 @@ accounts of a throwaway test site, with a placeholder password, not accounts of 
 - `Then the team switch should list "Design team"`
 - `When I choose "Delete team" in the team options`
 - `Then the team options should offer "Delete team"`
-- `Then the member "editor" should have the role "Editor"`
+- `Then the member "designer" should have the role "Editor"`
 - `Then the role of the member "owner" should not be changeable`
-- `When I change the role of the member "viewer" to "Editor"`
+- `When I change the role of the member "developer" to "Editor"`
 - `When I invite "webship-test-invite@example.com" to the team as "Viewer"`
-- `When I start an invitation to "editor"`
+- `When I start an invitation to "designer"`
 - `When I add "webship-test-invite@example.com" to the invitation`
 - `Then the invitations should list "webship-test-invite@example.com" as "Pending"`
 - `When I select the invitation to "webship-test-invite@example.com"`
@@ -476,9 +497,9 @@ accounts of a throwaway test site, with a placeholder password, not accounts of 
 - `Then the assets should show "Local library"`
 - `When I connect the library "Style guide"`
 - `When I disconnect the library "Style guide"`
-- `Given "editor" has the file "Homepage" open`
-- `When "editor" closes the file`
-- `Then the file should show "editor" among its users`
+- `Given "designer" has the file "Homepage" open`
+- `When "designer" closes the file`
+- `Then the file should show "designer" among its users`
 
 ### `penpot-history-export.steps.js` (8)
 
@@ -536,9 +557,9 @@ accounts of a throwaway test site, with a placeholder password, not accounts of 
 
 ### `penpot-mail.steps.js` (3)
 
-- `Then an email with the subject "Password reset" should have been sent to "editor"`
-- `Then the email with the subject "Password reset" to "editor" should say "We received a request to reset your password"`
-- `When I open the link of the email with the subject "Password reset" to "editor"`
+- `Then an email with the subject "Password reset" should have been sent to "designer"`
+- `Then the email with the subject "Password reset" to "designer" should say "We received a request to reset your password"`
+- `When I open the link of the email with the subject "Password reset" to "designer"`
 
 ### `penpot-content.steps.js` (7)
 

@@ -13,16 +13,16 @@ Feature: The team, its members and its invitations
     Then the page heading should be "Members"
     And the member "owner" should have the role "Owner"
     And the member "admin" should have the role "Admin"
-    And the member "editor" should have the role "Editor"
-    And the member "viewer" should have the role "Viewer"
+    And the member "designer" should have the role "Editor"
+    And the member "developer" should have the role "Viewer"
     And the role of the member "owner" should not be changeable
-    And the role of the member "editor" should be changeable
+    And the role of the member "designer" should be changeable
 
   Scenario: The role of a member changes, and changes back
-    When I change the role of the member "viewer" to "Editor"
-    Then the member "viewer" should have the role "Editor"
-    When I change the role of the member "viewer" to "Viewer"
-    Then the member "viewer" should have the role "Viewer"
+    When I change the role of the member "developer" to "Editor"
+    Then the member "developer" should have the role "Editor"
+    When I change the role of the member "developer" to "Viewer"
+    Then the member "developer" should have the role "Viewer"
 
   @mail
   Scenario: An address is invited, its invitation selected and deleted
@@ -39,7 +39,7 @@ Feature: The team, its members and its invitations
     And the invitations should not list "webship-test-invite@example.com"
 
   Scenario: An address of a member is not invited again
-    When I start an invitation to "editor"
+    When I start an invitation to "designer"
     Then the dialog should say "Some members are already on the team. We'll invite the rest."
     And the button "Send invitation" of the dialog should be disabled
     When I add "webship-test-invite@example.com" to the invitation

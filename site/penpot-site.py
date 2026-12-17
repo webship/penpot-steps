@@ -39,7 +39,7 @@ MAIN_VERSION = os.environ.get('PENPOT_MAIN_VERSION', '')
 
 TEAM = 'Design team'
 OWNER = 'owner@example.com'
-MEMBERS = [('admin@example.com', 'admin'), ('editor@example.com', 'editor'), ('viewer@example.com', 'viewer')]
+MEMBERS = [('admin@example.com', 'admin'), ('designer@example.com', 'editor'), ('developer@example.com', 'viewer')]
 ACCOUNTS = [OWNER] + [m for m, _ in MEMBERS]
 
 CTX = ssl.create_default_context()
@@ -174,7 +174,7 @@ def project_files(s, project_id):
 
 def verb_content():
     owner = Session(OWNER).login()
-    editor = Session('editor@example.com').login()
+    editor = Session('designer@example.com').login()
     team = team_of(owner)
     if not team:
         sys.exit(f'No team "{TEAM}": run the verb team first.')

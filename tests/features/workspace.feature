@@ -6,7 +6,7 @@ Feature: The workspace
 
   Background:
     Given there is a new file "Webship test file" in the project "Webship test project"
-    And I am a logged in user with the "editor" user
+    And I am a logged in user with the "designer" user
     And I open the file "Webship test file"
 
   Scenario: A new file opens on its first page; an address with a page that is not there opens it too
@@ -81,6 +81,6 @@ Feature: The workspace
   Scenario: Another person opens the same file, and leaves it
     Given "owner" has the file "Webship test file" open
     Then the file should show "owner" among its users
-    And the file should show "editor" among its users
+    And the file should show "designer" among its users
     When "owner" closes the file
     Then the file should not show "owner" among its users

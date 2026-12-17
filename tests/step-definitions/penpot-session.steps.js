@@ -14,10 +14,10 @@ const h = require('./penpot-helpers');
  * there is one, else the login form.
  *
  * Example #1: Given I am a logged in user with the "owner" user
- * Example #2: Given we are a logged in user with the "editor" user
- * Example #3: And I am a logged in user with the "viewer" user
+ * Example #2: Given we are a logged in user with the "designer" user
+ * Example #3: And I am a logged in user with the "developer" user
  * Example #4: Given I am a logged in user with the "admin" user
- * Example #5: Given I am a logged in user with "editor"
+ * Example #5: Given I am a logged in user with "designer"
  */
 Given(/^(I am |we are )*a logged in user with( the)* "([^"]*)"( user)*$/, { timeout: 120000 }, async function (pronounCase, theCase, handle, userCase) {
   await h.logInAs(this, handle);
@@ -27,11 +27,11 @@ Given(/^(I am |we are )*a logged in user with( the)* "([^"]*)"( user)*$/, { time
  * Log in through the login form as an account of the users registry: its address and its password typed in, as a
  * person does. The session is kept for the scenarios after.
  *
- * Example #1: When I log in as "editor" with the login form
+ * Example #1: When I log in as "designer" with the login form
  * Example #2: When we log in as "owner" with the login form
- * Example #3: And I log in as "viewer" with the login form
+ * Example #3: And I log in as "developer" with the login form
  * Example #4: When I log in as "admin" with the login form
- * Example #5: Given I log in as "editor" with the login form
+ * Example #5: Given I log in as "designer" with the login form
  */
 When(/^(I |we )*log in as "([^"]*)" with the login form$/, { timeout: 120000 }, async function (pronounCase, handle) {
   const user = h.resolveUser(this, handle);
@@ -46,11 +46,11 @@ When(/^(I |we )*log in as "([^"]*)" with the login form$/, { timeout: 120000 }, 
  * refused (a malformed address keeps the button disabled). A suite logs in by a handle; a password here is only ever
  * a wrong one.
  *
- * Example #1: When I log in with the email "editor@example.com" and the password "Wrong-password-1"
+ * Example #1: When I log in with the email "designer@example.com" and the password "Wrong-password-1"
  * Example #2: When we log in with the email "nobody@example.com" and the password "Wrong-password-2"
  * Example #3: And I log in with the email "not-an-address" and the password "Wrong-password-3"
  * Example #4: When I log in with the email address "owner@example.com" and the password "Wrong-password-4"
- * Example #5: When I log in with the email "editor@example.com" and the password "x"
+ * Example #5: When I log in with the email "designer@example.com" and the password "x"
  */
 When(/^(I |we )*log in with the (?:email address|email) "([^"]*)" and the password "([^"]*)"$/, { timeout: 120000 }, async function (pronounCase, email, password) {
   await h.submitLogin(this, this.page, email, password);
@@ -110,7 +110,7 @@ When(/^(I |we )*log out$/, { timeout: 90000 }, async function (pronounCase) {
   const page = this.page;
   const button = await h.profileButton(this, page);
   if (!(await button.count())) {
-    throw friendly({ message: `Nobody is logged in: ${await h.pageSummary(page)}.`, hint: 'Log in first: Given I am a logged in user with the "editor" user.' });
+    throw friendly({ message: `Nobody is logged in: ${await h.pageSummary(page)}.`, hint: 'Log in first: Given I am a logged in user with the "designer" user.' });
   }
   const email = await h.signedInEmail(this, page);
   await button.click();
@@ -124,11 +124,11 @@ When(/^(I |we )*log out$/, { timeout: 90000 }, async function (pronounCase) {
  * Assert who is logged in: the profile of the browser's session, against an account of the users registry (its
  * handle) or an address.
  *
- * Example #1: Then I should be logged in as "editor"
+ * Example #1: Then I should be logged in as "designer"
  * Example #2: Then we should be logged in as "owner"
- * Example #3: And I should be logged in as "viewer@example.com"
+ * Example #3: And I should be logged in as "developer@example.com"
  * Example #4: Then I should be logged in as "admin"
- * Example #5: Then I should be logged in as "editor@example.com"
+ * Example #5: Then I should be logged in as "designer@example.com"
  */
 Then(/^(I |we )*should be logged in as "([^"]*)"$/, async function (pronounCase, who) {
   const expected = h.addressOf(this, who).toLowerCase();
@@ -153,7 +153,7 @@ Then(/^(I |we )*should be logged in as "([^"]*)"$/, async function (pronounCase,
 Then(/^(I |we )*should( not)* be logged in$/, async function (pronounCase, notCase) {
   const email = await h.signedInEmail(this, this.page);
   if (notCase && email) throw friendly({ message: `"${email}" is logged in.`, hint: 'Log out first (When I log out), or start as a visitor (Given I am not logged in).' });
-  if (!notCase && !email) throw friendly({ message: `Nobody is logged in: ${await h.pageSummary(this.page)}.`, hint: 'Log in first: Given I am a logged in user with the "editor" user.' });
+  if (!notCase && !email) throw friendly({ message: `Nobody is logged in: ${await h.pageSummary(this.page)}.`, hint: 'Log in first: Given I am a logged in user with the "designer" user.' });
 });
 
 /**
@@ -202,11 +202,11 @@ Then(/^(I |we )*should be on the registration page$/, async function (pronounCas
  * Ask for a password recovery link on the page "Forgot password?" for an account of the registry (by its handle) or an
  * address: the address typed in and "Recover password" pressed. The site says it sent the link.
  *
- * Example #1: When I ask for a password reset link for "editor"
- * Example #2: When we ask for a password reset link for "viewer"
+ * Example #1: When I ask for a password reset link for "designer"
+ * Example #2: When we ask for a password reset link for "developer"
  * Example #3: And I ask for a password reset link for "nobody@example.com"
  * Example #4: When I ask for a password reset link for "admin"
- * Example #5: When I ask for a password reset link for "editor@example.com"
+ * Example #5: When I ask for a password reset link for "designer@example.com"
  */
 When(/^(I |we )*ask for a password reset link for "([^"]*)"$/, { timeout: 90000 }, async function (pronounCase, who) {
   const page = this.page;
@@ -227,11 +227,11 @@ When(/^(I |we )*ask for a password reset link for "([^"]*)"$/, { timeout: 90000 
  * On the page the recovery mail links to, set the account's password to the one the users registry gives it (so the
  * suite can run again), twice, and send it: the site takes the browser to the login page.
  *
- * Example #1: When I set the password of "editor" on the reset page
- * Example #2: When we set the password of "viewer" on the reset page
- * Example #3: And I set the password of "editor" on the reset page
+ * Example #1: When I set the password of "designer" on the reset page
+ * Example #2: When we set the password of "developer" on the reset page
+ * Example #3: And I set the password of "designer" on the reset page
  * Example #4: When I set the password of "admin" on the reset page
- * Example #5: Then we set the password of "editor" on the reset page
+ * Example #5: Then we set the password of "designer" on the reset page
  */
 When(/^(?:I|we) set the password of "([^"]*)" on the reset page$/, { timeout: 90000 }, async function (who) {
   const page = this.page;
@@ -239,7 +239,7 @@ When(/^(?:I|we) set the password of "([^"]*)" on the reset page$/, { timeout: 90
   const fields = page.locator('input[type="password"]').filter({ visible: true });
   await fields.first().waitFor({ state: 'visible', timeout: h.budget(this) * 2 }).catch(() => {});
   if ((await fields.count()) < 2 || h.screenOf(page) !== 'auth-recovery') {
-    throw friendly({ message: `The page is not the page of a recovery link: ${await h.pageSummary(page)}.`, hint: 'Open the link of the recovery mail first: When I open the link of the email with the subject "Password reset" to "editor".' });
+    throw friendly({ message: `The page is not the page of a recovery link: ${await h.pageSummary(page)}.`, hint: 'Open the link of the recovery mail first: When I open the link of the email with the subject "Password reset" to "designer".' });
   }
   await fields.nth(0).fill(user.password);
   await fields.nth(1).fill(user.password);
@@ -258,7 +258,7 @@ When(/^(?:I|we) set the password of "([^"]*)" on the reset page$/, { timeout: 90
  * Example #2: When we try to register with the name "Webship test", the email "not-an-address" and the password "Webship-test-1"
  * Example #3: And I try to register with the name "Webship test", the email "webship-test@example.com" and the password "short"
  * Example #4: When I try to register with the name "Webship test", the email "webship-test-other@example.com" and the password "Webship-test-1"
- * Example #5: When I try to register with the name "Webship test", the email "editor@example.com" and the password "Webship-test-2"
+ * Example #5: When I try to register with the name "Webship test", the email "designer@example.com" and the password "Webship-test-2"
  */
 When(/^(?:I|we) try to register with the name "([^"]*)", the email "([^"]*)" and the password "([^"]*)"$/, { timeout: 90000 }, async function (name, email, password) {
   const page = this.page;
@@ -324,11 +324,11 @@ async function onboardingHeadings(page) {
  * team. Set through the site's API as the account itself; put back after the scenario, whatever its outcome. (Answers
  * sent with "Start" stay on the account for good: a suite walks the questionnaire without sending them.)
  *
- * Example #1: Given "viewer" has not done the onboarding yet
- * Example #2: Given "editor" has not done the onboarding yet
- * Example #3: And "viewer" has not done the onboarding yet
+ * Example #1: Given "developer" has not done the onboarding yet
+ * Example #2: Given "designer" has not done the onboarding yet
+ * Example #3: And "developer" has not done the onboarding yet
  * Example #4: Given "admin" has not done the onboarding yet
- * Example #5: Given "viewer" has not done the onboarding yet
+ * Example #5: Given "developer" has not done the onboarding yet
  */
 Given(/^"([^"]*)" has not done the onboarding yet$/, { timeout: 90000 }, async function (handle) {
   const props = (seen) => ({ props: { 'onboarding-viewed': seen } });
@@ -351,7 +351,7 @@ Then(/^the onboarding should ask "([^"]*)"$/, async function (expected) {
   const page = this.page;
   await h.eventually(page, () => onboardingHeadings(page), (heads) => heads.some((t) => h.mentions(t, expected)), async (heads) => ({
     message: heads.length ? `The onboarding does not ask "${expected}". It shows ${h.listed(heads)}.` : `No onboarding is on show: ${await h.pageSummary(page)}.`,
-    hint: 'The onboarding comes after the login of an account that has not done it (Given "viewer" has not done the onboarding yet).',
+    hint: 'The onboarding comes after the login of an account that has not done it (Given "developer" has not done the onboarding yet).',
   }), h.budget(this) * 2);
 });
 

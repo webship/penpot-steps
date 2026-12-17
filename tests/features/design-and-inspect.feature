@@ -6,7 +6,7 @@ Feature: The Design and Inspect tabs
 
   Background:
     Given there is a new file "Webship test file" in the project "Webship test project"
-    And I am a logged in user with the "editor" user
+    And I am a logged in user with the "designer" user
     And I open the file "Webship test file"
     And I draw a "Board" on the canvas
     And I draw a "Rectangle" in the board "Board"
