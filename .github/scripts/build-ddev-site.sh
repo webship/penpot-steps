@@ -24,8 +24,8 @@
 # delete one. Each logs in with its address.
 #   owner@example.com    Owner Test    the owner of the team "Design team"
 #   admin@example.com    Admin Test    an admin of it: the members, the invitations
-#   editor@example.com   Editor Test   an editor: the projects and the files
-#   viewer@example.com   Viewer Test   a viewer: reads, comments, inspects
+#   designer@example.com   Designer Test   an editor: the projects and the files
+#   developer@example.com   Developer Test   a viewer: reads, comments, inspects
 #
 # The test site, set up for testing: no telemetry; a password recovery is sent again after one second (Penpot waits
 # fifteen minutes by default after a profile changed); the admin console, which needs a service of its own, is off;
@@ -53,7 +53,7 @@ accounts() {
   payload="$(python3 -c '
 import base64, json, os
 p = os.environ["ACCOUNT_PASSWORD"]
-accounts = [("Owner Test", "owner@example.com"), ("Admin Test", "admin@example.com"), ("Editor Test", "editor@example.com"), ("Viewer Test", "viewer@example.com")]
+accounts = [("Owner Test", "owner@example.com"), ("Admin Test", "admin@example.com"), ("Designer Test", "designer@example.com"), ("Developer Test", "developer@example.com")]
 print(base64.b64encode(json.dumps([{"fullname": n, "email": e, "password": p} for n, e in accounts]).encode()).decode())')"
   { echo "${payload}"; cat "${SITE_FILES}/penpot-accounts.py"; } \
     | ddev exec -s penpot-backend "python3 -c 'import io, sys; first = sys.stdin.readline(); rest = sys.stdin.read(); sys.stdin = io.StringIO(first); exec(rest)'"

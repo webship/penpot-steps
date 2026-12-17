@@ -47,7 +47,7 @@ async function memberRow(world, who) {
   const row = page.locator('[class*="table-row"]').filter({ hasNot: page.locator('[class*="table-row"]') }).filter({ hasText: address }).first();
   await row.waitFor({ state: 'visible', timeout: h.budget(world) }).catch(() => {});
   if (!(await row.count())) {
-    throw friendly({ message: `The team has no member "${address}". Its members: ${h.listed((await memberRows(page)).map((r) => r.text))}.`, hint: 'The build adds owner, admin, editor and viewer to "Design team".' });
+    throw friendly({ message: `The team has no member "${address}". Its members: ${h.listed((await memberRows(page)).map((r) => r.text))}.`, hint: 'The build adds owner, admin, designer and developer to "Design team".' });
   }
   return row;
 }
@@ -145,11 +145,11 @@ Then(/^the team options should( not)? offer "([^"]*)"$/, { timeout: 60000 }, asy
  * Assert the role of a member of the team that is open (a handle of the registry or an address), on its Members
  * section: "Owner", "Admin", "Editor" or "Viewer".
  *
- * Example #1: Then the member "editor" should have the role "Editor"
+ * Example #1: Then the member "designer" should have the role "Editor"
  * Example #2: Then the member "owner" should have the role "Owner"
- * Example #3: And the member "viewer" should have the role "Viewer"
+ * Example #3: And the member "developer" should have the role "Viewer"
  * Example #4: Then the member "admin" should have the role "Admin"
- * Example #5: Then the member "viewer@example.com" should have the role "Editor"
+ * Example #5: Then the member "developer@example.com" should have the role "Editor"
  */
 Then(/^the member "([^"]*)" should have the role "([^"]*)"$/, { timeout: 60000 }, async function (who, role) {
   const page = this.page;
@@ -171,9 +171,9 @@ Then(/^the member "([^"]*)" should have the role "([^"]*)"$/, { timeout: 60000 }
  * owner's, or every role for a member who is not an admin).
  *
  * Example #1: Then the role of the member "owner" should not be changeable
- * Example #2: Then the role of the member "editor" should be changeable
- * Example #3: And the role of the member "viewer" should be changeable
- * Example #4: Then the role of the member "editor" should not be changeable
+ * Example #2: Then the role of the member "designer" should be changeable
+ * Example #3: And the role of the member "developer" should be changeable
+ * Example #4: Then the role of the member "designer" should not be changeable
  * Example #5: Then the role of the member "admin" should be changeable
  */
 Then(/^the role of the member "([^"]*)" should( not)? be changeable$/, { timeout: 60000 }, async function (who, notCase) {
@@ -188,11 +188,11 @@ Then(/^the role of the member "([^"]*)" should( not)? be changeable$/, { timeout
  * Change the role of a member on the Members section: its list of roles, then the new role. The role goes back after
  * the scenario, whatever its outcome.
  *
- * Example #1: When I change the role of the member "viewer" to "Editor"
- * Example #2: When we change the role of the member "editor" to "Viewer"
- * Example #3: And I change the role of the member "viewer" to "Viewer"
+ * Example #1: When I change the role of the member "developer" to "Editor"
+ * Example #2: When we change the role of the member "designer" to "Viewer"
+ * Example #3: And I change the role of the member "developer" to "Viewer"
  * Example #4: When I change the role of the member "admin" to "Editor"
- * Example #5: When I change the role of the member "viewer" to "Admin"
+ * Example #5: When I change the role of the member "developer" to "Admin"
  */
 When(/^(?:I|we) change the role of the member "([^"]*)" to "([^"]*)"$/, { timeout: 90000 }, async function (who, role) {
   const page = this.page;
@@ -260,11 +260,11 @@ async function startInvitation(world, address) {
  * Open the invitation's dialog and type an address in it, without sending: to see what the dialog says of it (an
  * address of a member is not invited again).
  *
- * Example #1: When I start an invitation to "editor"
- * Example #2: When we start an invitation to "viewer@example.com"
+ * Example #1: When I start an invitation to "designer"
+ * Example #2: When we start an invitation to "developer@example.com"
  * Example #3: And I start an invitation to "webship-test-invite@example.com"
  * Example #4: When I start an invitation to "admin"
- * Example #5: When I start an invitation to "editor@example.com"
+ * Example #5: When I start an invitation to "designer@example.com"
  */
 When(/^(?:I|we) start an invitation to "([^"]*)"$/, { timeout: 90000 }, async function (address) {
   await startInvitation(this, address);
@@ -275,7 +275,7 @@ When(/^(?:I|we) start an invitation to "([^"]*)"$/, { timeout: 90000 }, async fu
  *
  * Example #1: When I add "webship-test-invite@example.com" to the invitation
  * Example #2: When we add "webship-test-join@example.com" to the invitation
- * Example #3: And I add "editor" to the invitation
+ * Example #3: And I add "designer" to the invitation
  * Example #4: When I add "webship-test-other@example.com" to the invitation
  * Example #5: When I add "webship-test-invite@example.com" to the invitation
  */

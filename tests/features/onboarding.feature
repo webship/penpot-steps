@@ -27,9 +27,9 @@ Feature: The onboarding of a new account
     Then the onboarding should ask "Which one of these tools do you use the most?"
 
   Scenario: An account that answered the questionnaire goes on without a team
-    Given "viewer" has not done the onboarding yet
-    When I log in as "viewer" with the login form
+    Given "developer" has not done the onboarding yet
+    When I log in as "developer" with the login form
     Then the onboarding should ask "What's a team?"
     When I press "Continue without team" in the onboarding
     Then the onboarding should be over
-    And I should be logged in as "viewer"
+    And I should be logged in as "developer"

@@ -779,11 +779,11 @@ When(/^(?:I|we) disconnect the library "([^"]*)"$/, { timeout: 90000 }, async fu
 /**
  * Have another account of the registry open a file in a browser of its own, as a second person working in it.
  *
- * Example #1: Given "editor" has the file "Homepage" open
+ * Example #1: Given "designer" has the file "Homepage" open
  * Example #2: Given "admin" has the file "Homepage" open
- * Example #3: And "editor" has the file "Webship test file" open
- * Example #4: Given "viewer" has the file "Homepage" open
- * Example #5: Given "editor" has the file "Pricing page" open
+ * Example #3: And "designer" has the file "Webship test file" open
+ * Example #4: Given "developer" has the file "Homepage" open
+ * Example #5: Given "designer" has the file "Pricing page" open
  */
 Given(/^"([^"]*)" has the file "([^"]*)" open$/, { timeout: 120000 }, async function (handle, name) {
   const api = await h.apiAs(this, handle);
@@ -805,15 +805,15 @@ Given(/^"([^"]*)" has the file "([^"]*)" open$/, { timeout: 120000 }, async func
 /**
  * Close the file another account opened (its page closes): it leaves the people of the file.
  *
- * Example #1: When "editor" closes the file
+ * Example #1: When "designer" closes the file
  * Example #2: When "admin" closes the file
- * Example #3: And "editor" closes the file
- * Example #4: When "viewer" closes the file
- * Example #5: Then "editor" closes the file
+ * Example #3: And "designer" closes the file
+ * Example #4: When "developer" closes the file
+ * Example #5: Then "designer" closes the file
  */
 When(/^"([^"]*)" closes the file$/, async function (handle) {
   const other = (this.__others || {})[handle];
-  if (!other) throw friendly({ message: `"${handle}" has no file open.`, hint: 'Open one first: Given "editor" has the file "Homepage" open.' });
+  if (!other) throw friendly({ message: `"${handle}" has no file open.`, hint: 'Open one first: Given "designer" has the file "Homepage" open.' });
   await other.close();
   delete this.__others[handle];
 });
@@ -822,11 +822,11 @@ When(/^"([^"]*)" closes the file$/, async function (handle) {
  * Assert that the people working in the open file (their pictures at the top right) include an account, by its
  * handle or its name, or do not.
  *
- * Example #1: Then the file should show "editor" among its users
- * Example #2: Then the file should not show "editor" among its users
+ * Example #1: Then the file should show "designer" among its users
+ * Example #2: Then the file should not show "designer" among its users
  * Example #3: And the file should show "Owner Test" among its users
  * Example #4: Then the file should show "admin" among its users
- * Example #5: Then the file should not show "Editor Test" among its users
+ * Example #5: Then the file should not show "Designer Test" among its users
  */
 Then(/^the file should( not)? show "([^"]*)" among its users$/, { timeout: 60000 }, async function (notCase, who) {
   const page = this.page;

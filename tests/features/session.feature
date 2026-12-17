@@ -26,8 +26,8 @@ Feature: The session
     Then I should be on the registration page
 
   Scenario: An account logs in with the login form and logs out
-    When I log in as "editor" with the login form
-    Then I should be logged in as "editor"
+    When I log in as "designer" with the login form
+    Then I should be logged in as "designer"
     When I log out
     Then I should be on the login page
     And I should not be logged in
@@ -39,7 +39,7 @@ Feature: The session
 
   @js-off
   Scenario: A wrong password is refused
-    When I log in with the email "editor@example.com" and the password "Webship-test-wrong-1"
+    When I log in with the email "designer@example.com" and the password "Webship-test-wrong-1"
     Then the login should be refused with "Email or password is incorrect."
     And I should not be logged in
 

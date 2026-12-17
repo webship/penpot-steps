@@ -8,7 +8,7 @@ Feature: Files
     Given there is no file "New File 1"
     And there is no file "Webship test file"
     And there is a project "Webship test project"
-    And I am a logged in user with the "editor" user
+    And I am a logged in user with the "designer" user
     And I open the team "Design team"
 
   Scenario: A file is made, renamed in the workspace, opened from the dashboard and deleted to the trash

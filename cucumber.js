@@ -93,9 +93,9 @@ module.exports = {
         // An admin of the team: the projects and the files, and the members and their invitations.
         admin: { email: 'admin@example.com', password: password('admin'), name: 'Admin Test' },
         // An editor of the team: the projects and the files; not the members.
-        editor: { email: 'editor@example.com', password: password('editor'), name: 'Editor Test' },
+        designer: { email: 'designer@example.com', password: password('designer'), name: 'Designer Test' },
         // A viewer of the team: reads the files, comments on them and inspects them; changes nothing.
-        viewer: { email: 'viewer@example.com', password: password('viewer'), name: 'Viewer Test' },
+        developer: { email: 'developer@example.com', password: password('developer'), name: 'Developer Test' },
       },
       minWaitTime: {
         page: 3000,

@@ -4,13 +4,13 @@ Feature: Assertions of the session and the dashboard that must fail
   description announces, and a hint. The scenarios only read; tests/check-must-fail.js runs them.
 
   Scenario: Another account than the one logged in
-    Fails with: "editor@example.com" is logged in, not "admin@example.com".
-    Given I am a logged in user with the "editor" user
+    Fails with: "designer@example.com" is logged in, not "admin@example.com".
+    Given I am a logged in user with the "designer" user
     Then I should be logged in as "admin"
 
   Scenario: A login that worked is not a refusal
     Fails with: The login was not refused
-    When I log in as "viewer" with the login form
+    When I log in as "developer" with the login form
     Then the login should be refused with "Email or password is incorrect."
 
   Scenario: A project the team does not have
@@ -40,15 +40,15 @@ Feature: Assertions of the session and the dashboard that must fail
 
   Scenario: A button a viewer does not get
     Fails with: The page does not offer the button "+ New project"
-    Given I am a logged in user with the "viewer" user
+    Given I am a logged in user with the "developer" user
     When I open the team "Design team"
     Then the page should offer the button "+ New project"
 
   Scenario: Another role than the member has
-    Fails with: The member "viewer" has the role "Viewer", not "Editor".
+    Fails with: The member "developer" has the role "Viewer", not "Editor".
     Given I am a logged in user with the "owner" user
     When I open the team "Design team"
-    Then the member "viewer" should have the role "Editor"
+    Then the member "developer" should have the role "Editor"
 
   Scenario: A team the account is not in
     Fails with: The team switch does not list "Webship test nothing".
@@ -57,6 +57,6 @@ Feature: Assertions of the session and the dashboard that must fail
     Then the team switch should list "Webship test nothing"
 
   Scenario: An email the site did not send
-    Fails with: No email with the subject "Webship test nothing" came to editor@example.com
-    Given I am a logged in user with the "editor" user
-    Then an email with the subject "Webship test nothing" should have been sent to "editor"
+    Fails with: No email with the subject "Webship test nothing" came to designer@example.com
+    Given I am a logged in user with the "designer" user
+    Then an email with the subject "Webship test nothing" should have been sent to "designer"
